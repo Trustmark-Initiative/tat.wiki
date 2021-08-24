@@ -12,9 +12,15 @@ This page provides a high-level overview of the prerequisites that must be in pl
 
 TODO: Develop content here.
 
+Start with the [trustmark policy template](https://github.com/Trustmark-Initiative/tat/wiki/resources/trustmark-policy-template.docx), and edit as needed to suit your organization's requirements.
+
+Then start with the [trustmark signing certificate policy template](https://github.com/Trustmark-Initiative/tat/wiki/resources/trustmark-signing-cp-template.docx), and edit as needed to suit your organization's requirements.
+
 ## Prerequisite #2: Publish a Trustmark Relying Party Agreement
 
 TODO: Develop content here.
+
+Start with the [trustmark relying party agreement template](https://github.com/Trustmark-Initiative/tat/wiki/resources/trustmark-relying-party-agreement-template.docx), and edit as needed to suit your organization's requirements.
 
 ## Prerequisite #3: Create a Trustmark Signing Certificate
 
@@ -23,6 +29,8 @@ TODO: Develop content here.
 ## Prerequisite #4: Execute a Trustmark Recipient Agreement
 
 TODO: Develop content here.
+
+Start with the [trustmark recipient agreement template](https://github.com/Trustmark-Initiative/tat/wiki/resources/trustmark-recipient-agreement-template.docx), and edit as needed to suit your organization's requirements.
 
 ***
 
