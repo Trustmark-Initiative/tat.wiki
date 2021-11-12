@@ -26,6 +26,8 @@ Start with the [trustmark relying party agreement template](https://github.com/T
 
 TODO: Develop content here.
 
+The tool can automatically create a certificate for you.  
+
 ## Prerequisite #4: Execute a Trustmark Recipient Agreement
 
 TODO: Develop content here.
