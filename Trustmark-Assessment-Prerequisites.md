@@ -28,7 +28,7 @@ The tool can automatically create a self-signed certificate for you or you can u
 
 ## Prerequisite #4: Define Trustmark Metadata
 
-Once you have uploaded the documents from the previous steps and created a Trustmark Signing Certificate, you are ready to define the operational metadata for any Trustmarks you issue.  To do this you choose ``Trustmark Metadata`` from the ``Manage`` menu.  You may edit existing metadata or create new metadata from this page.  When creating Metadata you must specify five things:
+Once you have uploaded the documents from the previous steps and created a Trustmark Signing Certificate, you are ready to define the operational metadata for any trustmarks you issue.  To do this you choose ``Trustmark Metadata`` from the ``Manage`` menu.  You may edit existing metadata or create new metadata from this page.  When creating or editing Metadata you must specify five things:
 
 * Signing Certificate
 * Policy URL
@@ -36,9 +36,9 @@ Once you have uploaded the documents from the previous steps and created a Trust
 * Trustmark Lifetime
 * Trustmark Lifetime with exceptions
 
-The first three are populated with data available from within the tool, and the later two are simple the number of months a Trustmark is valid.  
+The first three are populated with data available from within the tool, and the later two are simple the number of months a trustmark is valid.  
 
-> **TIP**: The tool is easiest to use if you only have a single System Default metadata, but if you are intending to issue Trustmarks with varying metadata, you can have multiple metadata sets. 
+> **TIP**: The tool is easiest to use if you only have a single System Default metadata, but if you are intending to issue trustmarks with varying metadata, you can have multiple metadata sets. 
 
 ## Prerequisite #5: Execute a Trustmark Recipient Agreement
 
