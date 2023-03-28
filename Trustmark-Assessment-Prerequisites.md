@@ -10,29 +10,41 @@ This page provides a high-level overview of the prerequisites that must be in pl
 
 ## Prerequisite #1: Publish a Trustmark Policy
 
-TODO: Develop content here.
-
 Start with the [trustmark policy template](https://github.com/Trustmark-Initiative/tat/wiki/resources/trustmark-policy-template.docx), and edit as needed to suit your organization's requirements.
 
 Then start with the [trustmark signing certificate policy template](https://github.com/Trustmark-Initiative/tat/wiki/resources/trustmark-signing-cp-template.docx), and edit as needed to suit your organization's requirements.
 
-## Prerequisite #2: Publish a Trustmark Relying Party Agreement
+When your documents are complete and saved as a PDF file, you will need to ``Add`` the document to your TAT via the ``Documents`` page available on the ``Manage`` menu.
 
-TODO: Develop content here.
+## Prerequisite #2: Publish a Trustmark Relying Party Agreement
 
 Start with the [trustmark relying party agreement template](https://github.com/Trustmark-Initiative/tat/wiki/resources/trustmark-relying-party-agreement-template.docx), and edit as needed to suit your organization's requirements.
 
+When your document is complete and saved as a PDF file, you will need to ``Add`` the document to your TAT via the ``Documents`` page available on the ``Manage`` menu.
+
 ## Prerequisite #3: Create a Trustmark Signing Certificate
 
-TODO: Develop content here.
+The tool can automatically create a self-signed certificate for you or you can upload a certificate, if you would like to use a certificate signed by a particular Certificate Authority.  In either case these operations are done within the ``Trustmark Provider`` page available from a link on the ``Manage`` menu.
 
-The tool can automatically create a certificate for you.  
+## Prerequisite #4: Define Trustmark Metadata
 
-## Prerequisite #4: Execute a Trustmark Recipient Agreement
+Once you have uploaded the documents from the previous steps and created a Trustmark Signing Certificate, you are ready to define the operational metadata for any Trustmarks you issue.  To do this you choose ``Trustmark Metadata`` from the ``Manage`` menu.  You may edit existing metadata or create new metadata from this page.  When creating Metadata you must specify five things:
 
-TODO: Develop content here.
+* Signing Certificate
+* Policy URL
+* Relying Party Agreement URL
+* Trustmark Lifetime
+* Trustmark Lifetime with exceptions
+
+The first three are populated with data available from within the tool, and the later two are simple the number of months a Trustmark is valid.  
+
+> **TIP**: The tool is easiest to use if you only have a single System Default metadata, but if you are intending to issue Trustmarks with varying metadata, you can have multiple metadata sets. 
+
+## Prerequisite #5: Execute a Trustmark Recipient Agreement
 
 Start with the [trustmark recipient agreement template](https://github.com/Trustmark-Initiative/tat/wiki/resources/trustmark-recipient-agreement-template.docx), and edit as needed to suit your organization's requirements.
+
+It's not unusual to need to tweak recipient agreements with each recipient to whom you intend to issue Trustmarks.  There is no software requirement to complete this step, but it is advisable that you have some sort of agreement in place with Trustmark Recipients prior to you issuing trustmarks to ensure expectations are managed appropriately. 
 
 ***
 
