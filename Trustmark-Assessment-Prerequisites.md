@@ -46,6 +46,8 @@ Start with the [trustmark recipient agreement template](https://github.com/Trust
 
 It's not unusual to need to tweak recipient agreements with each recipient to whom you intend to issue Trustmarks.  There is no software requirement to complete this step, but it is advisable that you have some sort of agreement in place with Trustmark Recipients prior to you issuing trustmarks to ensure expectations are managed appropriately. 
 
+While it's not necessary to wait until a Trustmark Recipient Agreement is signed, at the point where a Trustmark Recipient Agreement is being uploaded the recipient organization should be defined in the Trustmark Assessment Tool.  To create recipient organizations, an administrator should open the ``Trustmark Recipients`` option from the ``Manage`` menu.  On this page click ``Add Trustmark Recipient Organization`` and fill out the data on this page and save the organization.  Only the email address and name are required for the organization contact.  
+
 ***
 
 Previous: [Deploying a TAT](Deploying-a-TAT) | Next: [The Trustmark Assessment and Issuance Process](The-Trustmark-Assessment-and-Issuance-Process)
