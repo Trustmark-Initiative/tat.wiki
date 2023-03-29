@@ -25,6 +25,7 @@ This page provides a high-level overview of the process by which you can use a [
 ** Choose ``Satisfied``, ``Not Satisfied``, ``Not Applicable``, or leave as ``Unknown``
 ** Add Artifacts - either upload files, choose an existing upload, or if it's just text that is needed you can choose no file.
 > **TIP**: If your assessment step requires multiple artifacts, it's important to choose the correct Artifact Definition on the upload page. 
+
 ** If your step requires parameters, it's important to enter them as well.
 * Repeat this basic process for each assessment step.  It does not need to be completed in order, and if you are returning to an incomplete assessment, you can use the ``Next Unknown`` buttons to more quickly navigate between steps that haven't been assigned a result yet.
 * When done you click the dropdown below ``Assessment Controls`` and choose a status for the assessment.  If it is still a work in progress, you need to type a short status summary before setting the status.  If it is completely done and ``Success`` no status comment is needed. 
