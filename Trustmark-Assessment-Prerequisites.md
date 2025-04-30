@@ -2,51 +2,107 @@
 
 ***
 
-> **NOTE**: This page is under active development. You probably will not find it very useful yet. 🙂
+# Trustmark Assessment Prerequisites
 
-The [_Trustmark Assessment Tool_ (TAT)](https://github.com/Trustmark-Initiative/tat) is an open source software tool that can be used to perform formal assessments of compliance against information sharing _trust policy_ requirements that have been published using the _trustmark framework_. Based on the results of an assessment, the user of the TAT can issue and publish digitally signed _trustmarks_ that serve as formal statements of compliance with trust policy requirements.
+Before you can use a Trustmark Assessment Tool (TAT) instance to perform assessments and issue trustmarks, several prerequisites must be satisfied. These include both legal and technical readiness requirements.
 
-This page provides a high-level overview of the prerequisites that must be in place before you can perform trustmark assessments and issue trustmarks.
+This page explains what must be in place — including required policy artifacts, trustmark metadata, and imported trust policy definitions — before assessment activities can begin.
 
-## Prerequisite #1: Publish a Trustmark Policy
+---
 
-Start with the [trustmark policy template](https://github.com/Trustmark-Initiative/tat/wiki/resources/trustmark-policy-template.docx), and edit as needed to suit your organization's requirements.
+## Required Policy, Agreement, and Cryptographic Artifacts
 
-Then start with the [trustmark signing certificate policy template](https://github.com/Trustmark-Initiative/tat/wiki/resources/trustmark-signing-cp-template.docx), and edit as needed to suit your organization's requirements.
+Before a TAT instance can be used to issue trustmarks, the organization operating the TAT — known as the **trustmark provider** — must develop and upload a basic set of legal and policy documents that govern how its trustmarks are issued and used, as well as create a signing certificate for generating digital signatures on trustmarks. These artifacts define the formal legal framework for trustmarks created by the TAT and ensure that relying parties and recipients understand their respective rights and obligations and can validate the authenticity and integrity of trustmarks issued by this TAT.
 
-When your documents are complete and saved as a PDF file, you will need to ``Add`` the document to your TAT via the ``Documents`` page available on the ``Manage`` menu.
+These documents are managed *within* the TAT itself. The TAT provides a dedicated user interface for uploading and versioning these artifacts, and for configuring which ones are active and enforceable when generating, signing, and publishing trustmarks.
 
-## Prerequisite #2: Publish a Trustmark Relying Party Agreement
+> ⚠️ **Important**: The TAT does **not** inspect or validate the content of these legal documents. It does not evaluate their meaning, enforce their clauses, or verify that they conform to any external standard. It simply stores them, tracks their versions, and references them in the metadata of each trustmark it publishes.
 
-Start with the [trustmark relying party agreement template](https://github.com/Trustmark-Initiative/tat/wiki/resources/trustmark-relying-party-agreement-template.docx), and edit as needed to suit your organization's requirements.
+> 📎 **All uploaded documents must be in PDF format**, and each trustmark issued by the TAT includes embedded references to the specific versions of these documents that govern its use and legal effect.
 
-When your document is complete and saved as a PDF file, you will need to ``Add`` the document to your TAT via the ``Documents`` page available on the ``Manage`` menu.
+> 📍 To upload these documents in the TAT, go to the **Manage** menu and select **Documents**. You can add a new document by uploading it in PDF format and categorizing it by type (e.g., trustmark policy, relying party agreement, etc.).
 
-## Prerequisite #3: Create a Trustmark Signing Certificate
+### Trustmark Policy
 
-The tool can automatically create a self-signed certificate for you or you can upload a certificate, if you would like to use a certificate signed by a particular Certificate Authority.  In either case these operations are done within the ``Trustmark Provider`` page available from a link on the ``Manage`` menu.
+The **trustmark policy** sets the overarching legal and operational rules that apply to all trustmarks issued by the provider. It describes the intended use and meaning of trustmarks, outlines the conditions for issuance and revocation, and identifies the obligations of both the trustmark provider and the trustmark recipient. The policy may also include — or be accompanied by — a separate certificate policy covering cryptographic key management. As policies evolve, multiple versions may be uploaded and made available in the TAT interface.
 
-## Prerequisite #4: Define Trustmark Metadata
+📄 [Download trustmark policy template](https://github.com/Trustmark-Initiative/tat/wiki/resources/trustmark-policy-template.docx)  
+📄 [Download signing certificate policy template](https://github.com/Trustmark-Initiative/tat/wiki/resources/trustmark-signing-cp-template.docx)
 
-Once you have uploaded the documents from the previous steps and created a Trustmark Signing Certificate, you are ready to define the operational metadata for any trustmarks you issue.  To do this you choose ``Trustmark Metadata`` from the ``Manage`` menu.  You may edit existing metadata or create new metadata from this page.  When creating or editing Metadata you must specify five things:
+### Trustmark Relying Party Agreement
 
-* Signing Certificate
-* Policy URL
-* Relying Party Agreement URL
-* Trustmark Lifetime
-* Trustmark Lifetime with exceptions
+The **trustmark relying party agreement** defines the terms under which external systems or organizations — known as relying parties — may depend on a trustmark. This document typically disclaims liability, limits how trustmarks may be interpreted, and defines the obligations of the relying party. It is often made available online as a click-through agreement and does not require formal signatures.
 
-The first three are populated with data available from within the tool, and the later two are simple the number of months a trustmark is valid.  
+📄 [Download trustmark relying party agreement template](https://github.com/Trustmark-Initiative/tat/wiki/resources/trustmark-relying-party-agreement-template.docx)
 
-> **TIP**: The tool is easiest to use if you only have a single System Default metadata, but if you are intending to issue trustmarks with varying metadata, you can have multiple metadata sets. 
+### Trustmark Recipient Agreement
 
-## Prerequisite #5: Execute a Trustmark Recipient Agreement
+The **trustmark recipient agreement** is a signed legal contract between the trustmark provider and the organization receiving the trustmark. It formalizes the recipient’s consent to be assessed, establishes expectations for ongoing compliance, and documents the legal framework under which the trustmark is issued. This agreement is signed outside the TAT, then uploaded as a PDF and linked to the trustmarks issued under it.
 
-Start with the [trustmark recipient agreement template](https://github.com/Trustmark-Initiative/tat/wiki/resources/trustmark-recipient-agreement-template.docx), and edit as needed to suit your organization's requirements.
+📄 [Download trustmark recipient agreement template](https://github.com/Trustmark-Initiative/tat/wiki/resources/trustmark-recipient-agreement-template.docx)
 
-It's not unusual to need to tweak recipient agreements with each recipient to whom you intend to issue Trustmarks.  There is no software requirement to complete this step, but it is advisable that you have some sort of agreement in place with Trustmark Recipients prior to you issuing trustmarks to ensure expectations are managed appropriately. 
+### Trustmark Signing Certificate
 
-While it's not necessary to wait until a Trustmark Recipient Agreement is signed, at the point where a Trustmark Recipient Agreement is being uploaded the recipient organization should be defined in the Trustmark Assessment Tool.  To create recipient organizations, an administrator should open the ``Trustmark Recipients`` option from the ``Manage`` menu.  On this page click ``Add Trustmark Recipient Organization`` and fill out the data on this page and save the organization.  Only the email address and name are required for the organization contact.  
+Each trustmark must be digitally signed using a secure cryptographic key pair, and the **trustmark signing certificate** contains the public portion of that key pair. This certificate allows relying parties to verify the authenticity of each issued trustmark. It must be uploaded to the TAT in a supported format, and a corresponding certificate policy can be used to describe how the key is protected and governed. The TAT supports multiple certificates and allows administrators to configure which certificate is currently in use.
+
+---
+
+## Trustmark Metadata Configuration
+
+Before issuing any trustmarks, a TAT operator must configure the metadata that will be embedded in each trustmark generated by the system. This metadata ensures that trustmarks are traceable, verifiable, and legally attributable to the trustmark provider.
+
+All trustmark metadata is configured through the **Trustmark Metadata Configuration** page, available under the **Manage** menu in the TAT UI. These settings apply globally to the TAT instance and affect all trustmarks issued from it.
+
+- **Issuer Name**: This is the full legal name of the organization operating the TAT and acting as the trustmark provider. It appears in the `Issuer` field of each trustmark.
+- **Issuer Public URL**: This is the base URL of the deployed TAT instance. It must be publicly accessible and is used in trustmark references, including embedded links to trust policy and supporting documents.
+- **Issuer Contact Email**: This is a monitored email address – e.g., compliance@yourorg.org – that recipients and relying parties can use for questions or issues related to trustmarks.
+- **Signing Certificate Selection**: Each trustmark is digitally signed using a private key associated with a public X.509 certificate. You must select one of the uploaded signing certificates to serve as the active signing credential. The selected certificate is embedded in every trustmark and is used for signature verification.
+- **Associated Policy Documents**: You must select the specific versions of the following uploaded documents that are in force for newly issued trustmarks: the trustmark policy, the trustmark relying party agreement, the trustmark recipient agreement, and (if applicable) the trustmark signing certificate policy. Each selected document will be referenced by URL in the trustmark metadata.
+
+> 💡 The TAT allows multiple versions of each document or certificate to coexist, and you can configure which versions are currently active for trustmark issuance. This enables smooth policy evolution over time without invalidating previously issued trustmarks.
+
+---
+
+## Required Trust Policy Artifacts
+
+Before a TAT instance can perform assessments or issue trustmarks, it must be pre-loaded with the trust policy artifacts — specifically, one or more **trustmark definitions (TDs)** and **trust interoperability profiles (TIPs)** — that define what is being assessed and how trustmarks are interpreted.
+
+These artifacts are published by communities of interest using the [Trust Policy Authoring Tool (TPAT)](https://github.com/Trustmark-Initiative/tpat), and are imported into the TAT via its user interface.
+
+### Importing TDs and TIPs from a TPAT
+
+The preferred method for loading trust policy artifacts into a TAT instance is to import them from a TPAT that publishes official community policy content. The TAT can support multiple sources, enabling an assessor to operate across several policy domains if needed.
+
+To import trustmark definitions or TIPs:
+
+1. From the **Manage** menu in the TAT UI, navigate to either **Trustmark Definitions** or **Trust Interoperability Profiles**.
+2. Click **Import From TPAT**.
+3. Enter the public URL of the TPAT from which you wish to import artifacts.
+4. Select the specific TDs or TIPs to import.
+5. Complete the import process to register those artifacts in your TAT instance.
+
+Each TD or TIP is stored with its version number and associated metadata. The same UI allows you to re-import newer versions of the same artifacts later, making it easy to stay current with community updates.
+
+> 💡 If a TPAT publishes multiple versions of a trustmark definition or profile, you may choose to retain all versions or remove obsolete ones as needed. The TAT treats each version as a distinct artifact.
+
+---
+
+## Role of Community Governance
+
+The TAT is a technical tool. It does not determine who is authorized to issue trustmarks or which trustmarks are valid within a specific digital community or ecosystem. These determinations are made through **community governance** — the policies, criteria, and oversight mechanisms established by each community of interest that relies on trustmarks.
+
+In particular:
+
+- **Trustmark providers are not authorized automatically or trusted implicitly within any given community.** Each community decides which organizations may act as assessors and issue trustmarks that will be accepted within that ecosystem.
+- **Trustmark binding and acceptance rules are enforced by the community’s [Trustmark Binding Registry (TBR)](https://github.com/Trustmark-Initiative/tbr).** A TBR may accept or reject trustmarks based on their issuer, issuance date, scope, or other metadata.
+- **TIPs can express constraints on trustmark acceptance.** For example, a TIP may require that a trustmark be issued by a specific provider or under a specific trustmark definition version.
+
+> 🔐 **These governance decisions are not implemented within the TAT itself.** Instead, they are encoded in the trust policy content (via TIPs) and enforced by a [Trustmark Relying Party Tool (TRPT)](https://github.com/Trustmark-Initiative/trpt), *or* enforced by external systems (e.g., the TBR) at the community level.
+
+This separation of concerns ensures that:
+
+- The TAT can remain a flexible and lightweight issuance engine.
+- **Communities and trustmark relying parties retain full control over which trustmark providers are trusted, which trustmarks are accepted for use, and what policies apply.**
 
 ***
 
