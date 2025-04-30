@@ -48,5 +48,4 @@ Once your TAT instance is running, we recommend reviewing the [Trustmark Assessm
 
 ***
 
-Previous: [Trustmark Framework Background and Basic Concepts](Trustmark-Framework-Background-and-Basic-Concepts)  
-Next: [Trustmark Assessment Prerequisites](Trustmark-Assessment-Prerequisites)
+Previous: [Trustmark Framework Background and Basic Concepts](Trustmark-Framework-Background-and-Basic-Concepts) | Next: [Trustmark Assessment Prerequisites](Trustmark-Assessment-Prerequisites)
